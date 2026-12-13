@@ -13,10 +13,15 @@ suite and a C compiler for Go's race detector.
 | `make fuzz` | 30 seconds of input fuzzing against the reference VM |
 | `make bench` | Five samples of the rule and environment benchmarks |
 
+Run `go test ./...` for the full Go suite. The [tests](tests/) directory
+contains public API tests, differential tests, benchmarks and the fuzz target.
+Package examples live beside the code they document. Tests of unexported VM
+helpers stay in [vm](vm/).
+
 To inspect uncovered statements, run `go tool cover -html=coverage.out`.
-Tests in the root package exercise other packages, so the combined profile
-is the relevant coverage measurement. Allocation checks run in regular
-builds because the race detector can discard entries from `sync.Pool`.
+Use the combined profile because the API tests exercise several packages.
+Allocation checks run in regular builds because the race detector can discard
+entries from `sync.Pool`.
 
 ## Changing the evaluator
 

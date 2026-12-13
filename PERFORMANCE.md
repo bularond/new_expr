@@ -1,6 +1,6 @@
 # Evaluator benchmarks
 
-`make bench` runs the benchmarks in [allocation_test.go](allocation_test.go).
+`make bench` runs the benchmarks in [tests/allocation_test.go](tests/allocation_test.go).
 Each sub-benchmark compiles its program before the timer starts, evaluates a
 fixed synthetic input repeatedly and checks the result. The command uses
 `-cpu=1 -benchtime=200ms -count=5 -benchmem`.
@@ -49,7 +49,7 @@ value or as a function argument can still require a copy.
 ```sh
 go version
 make bench
-go test -count=1 -run '^(TestNoAllocationsAfterWarmup|TestRunRefNoBoxing)$' .
+go test -count=1 -run '^(TestNoAllocationsAfterWarmup|TestRunRefNoBoxing)$' ./tests
 ```
 
 `-cpu=1` sets `GOMAXPROCS` to one. It does not impose a CPU quota.

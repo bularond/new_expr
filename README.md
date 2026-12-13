@@ -86,7 +86,7 @@ expects `$env` itself to be a pointer, use `expr.Run(program, &offers[i])`.
   registered functions.
 - Set `vm.MemoryBudget` before starting concurrent evaluations. It limits
   collection sizes within a run.
-- The [allocation tests](allocations_norace_test.go) cover ten warmed-up
+- The [allocation tests](tests/allocations_norace_test.go) cover ten warmed-up
   predicates and repeated `RunRef` calls. Cold scratch pools, dynamic calls,
   user functions and expressions that build results can still allocate.
   [Measure your own workload](PERFORMANCE.md) before switching.

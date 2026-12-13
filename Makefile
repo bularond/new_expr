@@ -24,7 +24,7 @@ upstream:
 	python3 validation/upstream.py -count=1
 
 bench:
-	go test -run '^$$' -bench '^(BenchmarkRules|BenchmarkLargeEnv)$$' -benchmem -cpu=1 -benchtime=200ms -count=5 .
+	go test -run '^$$' -bench '^(BenchmarkRules|BenchmarkLargeEnv)$$' -benchmem -cpu=1 -benchtime=200ms -count=5 ./tests
 
 fuzz:
-	go test -run '^$$' -fuzz '^FuzzFilterParity$$' -fuzztime=30s -parallel=4 .
+	go test -run '^$$' -fuzz '^FuzzFilterParity$$' -fuzztime=30s -parallel=4 ./tests
