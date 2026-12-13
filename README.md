@@ -13,11 +13,10 @@ scratch space. There is no bytecode dispatch in the evaluation path.
 
 ## Install
 
-Use Go 1.23 or later. For a private checkout, make sure Git can authenticate
-to GitHub and include this module in `GOPRIVATE`.
+Use Go 1.23 or later.
 
 ```sh
-GOPRIVATE=github.com/bularond/new_expr go get github.com/bularond/new_expr@v0.1.0
+go get github.com/bularond/new_expr@v0.1.0
 ```
 
 ## Compile once, run many times
