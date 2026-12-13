@@ -46,7 +46,10 @@ func checkPair[T any](t *testing.T, pair compiledPair, env T) {
 func TestComparisonBoundaries(t *testing.T) {
 	numbers := []any{
 		int(-1), int8(-128), int16(256), int32(0), int64(1<<53 + 1), int64(math.MinInt64),
-		uint(1), uint8(255), uint16(0), uint32(256), uint64(math.MaxUint64),
+		// Exercise both operand orders for narrow unsigned integers. Include
+		// values with identical low bits and distinct high bits.
+		uint(1), uint(math.MaxUint), uint8(128), uint8(255), uint16(0), uint16(math.MaxUint16),
+		uint32(256), uint32(math.MaxUint32), uint64(math.MaxUint64), int64(-1), int(32767),
 		float32(1.5), float64(1 << 53), math.NaN(), math.Inf(1), math.Inf(-1),
 		time.Second, time.Duration(0), nil, (*int)(nil),
 	}

@@ -179,7 +179,12 @@ func (c *compiler) compare(n *ast.BinaryNode) predicate {
 				if a.CanFloat() || b.CanFloat() {
 					return floatCompare(floatValue(a), floatValue(b))
 				}
-				return intCompare(integerValue(a), integerValue(b))
+				// Preserve the original operand types when widening an unsigned
+				// left operand. On amd64 with -race the Expr helpers can give
+				// different results if both operands are converted to int first.
+				if a.CanInt() || a.Type().Size() >= b.Type().Size() {
+					return intCompare(integerValue(a), integerValue(b))
+				}
 			}
 		}
 		return generic(box(a), box(b)) != neg
