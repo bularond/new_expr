@@ -1,0 +1,16 @@
+# Go build and coverage output
+*.test
+*.prof
+*.coverprofile
+coverage.out
+coverage.html
+go.work
+go.work.sum
+
+# Local configuration, snapshots and measurements
+.env
+.env.*
+/validation/results/
+/validation/snapshots/
+__pycache__/
+.DS_Store
